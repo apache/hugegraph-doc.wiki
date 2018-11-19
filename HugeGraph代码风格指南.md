@@ -81,10 +81,9 @@ Number n1 = (first instanceof Number) ?
 
 ### 5.逻辑if-return问题
 关于if-return-else-return语句的清理咱们遵循的原则是：简短的错误处理代码放在方法体前部，if后直接return，后面不接else；如果是并列的业务逻辑代码，可使用if-return else-if-return else-return以使得逻辑更加清晰;关于是否判断为并列逻辑，如果没有明显的边界，那么倾向使用原则1。
+
 https://softwareengineering.stackexchange.com/questions/157407/best-practice-on-if-return
-
 https://blog.mozilla.org/nnethercote/2009/08/31/no-else-after-return-considered-harmful/
-
 http://newicafe.baidu.com/issue/HugeGraph-114/show?from=page
 
 ### 6.注释风格
