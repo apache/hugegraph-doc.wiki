@@ -7,7 +7,7 @@
 - 客户端增加恢复模式相关的 API（hugegraph-client #10）
 - 让 task-list API 不返回 task_input 和 task_result（hugegraph #143）
 - 增加取消异步任务的API（hugegraph #167，hugegraph-client #15）
-- 服务端增加获取后端 metrics 的 API（hugegraph #155）
+- 增加获取后端 metrics 的 API（hugegraph #155）
 
 ### BUG修复
 
@@ -23,11 +23,11 @@
 
 ### 功能更新
 
-- 允许 cardinality 为 set 时传入 Json 化（list 形式）的属性值（hugegraph #109）
-- 支持在恢复模式和合并模式中恢复图（hugegraph #114）
+- 取消异步任务通过 label 查询时 80w 的限制（hugegraph #93）
+- 允许 cardinality 为 set 时传入 Json List 形式的属性值（hugegraph #109）
+- 支持在恢复模式和合并模式来恢复图（hugegraph #114）
 - RocksDB 后端支持多个图指定为同一个存储目录（hugegraph #123）
 - 支持用户自定义权限认证器（hugegraph-loader #133）
-- 让索引更新以分批方式提交，而不是全量提交（hugegraph #150）
 - 当服务重启后重新开始未完成的任务（hugegraph #188）
 - 当顶点的 Id 策略为自定义时，检查是否已存在相同 Id 的顶点（hugegraph #189）
 
@@ -54,21 +54,21 @@
 - 拆分 graph.cache_xx 配置项为 vertex.cache_xx 和 edge.cache_xx 两类（hugegraph #56）
 - 去除 hugegraph-dist 对 hugegraph-api 的依赖（hugegraph #61）
 - 优化集合取交集和取差集的操作（hugegraph #85）
-- 取消异步任务通过 label 查询时 80w 的限制（hugegraph #93）
 - 优化 transaction 的缓存处理和索引及 Id 查询（hugegraph #105）
-- 将所有线程池的线程命名（hugegraph #124）
+- 给各线程池的线程命名（hugegraph #124）
 - 增加并优化了一些 metrics 统计（hugegraph #138）
 - 增加了对未完成任务的 metrics 记录（hugegraph #141）
+- 让索引更新以分批方式提交，而不是全量提交（hugegraph #150）
 - 在添加顶点/边时一直持有 schema 的读锁，直到提交/回滚完成（hugegraph #180）
 - 加速 Tinkerpop 测试（hugegraph #19）
 - 修复 Tinkerpop 测试在 resource 目录下找不到 filter 文件的 BUG（hugegraph #26）
 - 开启 Tinkerpop 测试中 supportCustomIds 特性（hugegraph #69）
 - 持续集成中添加 HBase 后端的测试（hugegraph #41）
 - 避免持续集成的 deploy 脚本运行多次（hugegraph #170）
-- 修复 cache 单元测试跑不过的 BUG（hugegraph #177）
+- 修复 cache 单元测试跑不过的问题（hugegraph #177）
 - 持续集成中修改部分后端的存储为 tmpfs 以加快测试速度（hugegraph #206）
 
-### 其他
+### 其它
 
 - 增加 issue 模版（hugegraph #42）
 - 增加 CONTRIBUTING 文件（hugegraph #59）
@@ -78,7 +78,7 @@
 ### 功能更新
 
 - 支持忽略源文件某些特定列（hugegraph-loader #2）
-- 支持导入 cardinality 为 set 的属性数据（hugegraph-loader #10）
+- 支持导入 cardinality 为 Set 的属性数据（hugegraph-loader #10）
 - 单条插入也使用多个线程执行，解决了错误多时最后单条导入慢的问题（hugegraph-loader #12）
 
 ### BUG修复
