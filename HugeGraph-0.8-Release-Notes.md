@@ -1,5 +1,3 @@
-# HugeGraph 0.8 Release Notes
-
 ## API & Client
 
 ### 功能更新
