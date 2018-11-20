@@ -1,5 +1,3 @@
-## HugeGraph GitHub Travis CI 自动构建流程
-
 ### 触发条件
 
 1. 提交或更新PR（pull request），作用分枝：master、release-\*
