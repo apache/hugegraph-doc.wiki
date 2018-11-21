@@ -1,0 +1,1 @@
+Documentation license [here](https://github.com/hugegraph/hugegraph/blob/master/LICENSE).
