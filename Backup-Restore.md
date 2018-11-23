@@ -81,7 +81,7 @@ bin/hugegraph graph-mode-set -m RESTORING
 ```bash
 bin/hugegraph restore -t all -d data
 ```
-该命令将data目录下的全部元数据和图数据重新导入到http://127.0.0.1的hugegraph图中。
+该命令将data目录下的全部元数据和图数据重新导入到 http://127.0.0.1 的 hugegraph 图中。
 
 ##### 步骤3：恢复图模式
 
