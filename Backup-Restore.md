@@ -45,3 +45,53 @@ Restore 存在两种不同的模式： Restoring 和 Merging。另外，还有�
 ```
 http://localhost:8080/graphs/hugegraph/mode
 ```
+
+## 使用方法
+
+可以使用hugegraph-tools进行图的备份和恢复。
+
+#### Backup
+
+```bash
+bin/hugegraph backup -t all -d data
+```
+
+该命令将http://127.0.0.1的hugegraph图的全部元数据和图数据备份到data目录下。
+
+> Backup 在三种图模式下都可以正常工作
+
+#### Restore
+
+Restore 有两种模式： RESTORING 和 MERGING，备份之前首先要根据需要设置图模式。
+
+##### 步骤1：查看并设置图模式
+
+```bash
+bin/hugegraph graph-mode-get
+```
+该命令用于查看当前图模式，包括：NONE、RESTORING、MERGING。
+
+```bash
+bin/hugegraph graph-mode-set -m RESTORING
+```
+该命令用于设置图模式，Restore 之前可以设置成 RESTORING 或者 MERGING 模式，例子中设置成 RESTORING。
+
+##### 步骤2：Restore 数据
+
+```bash
+bin/hugegraph restore -t all -d data
+```
+该命令将data目录下的全部元数据和图数据重新导入到http://127.0.0.1的hugegraph图中。
+
+##### 步骤3：恢复图模式
+
+```bash
+bin/hugegraph graph-mode-set -m NONE
+```
+该命令用于恢复图模式为 NONE。
+
+至此，一次完整的图备份和图恢复流程结束。
+
+#### 帮助
+
+备份和恢复命令的详细使用方式可以参考[hugegraph-tools文档](quickstart/hugegraph-tools.md)。
