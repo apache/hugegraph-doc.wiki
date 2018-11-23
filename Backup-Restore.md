@@ -56,7 +56,7 @@ http://localhost:8080/graphs/hugegraph/mode
 bin/hugegraph backup -t all -d data
 ```
 
-该命令将http://127.0.0.1的hugegraph图的全部元数据和图数据备份到data目录下。
+该命令将 http://127.0.0.1 的 hugegraph 图的全部元数据和图数据备份到data目录下。
 
 > Backup 在三种图模式下都可以正常工作
 
@@ -81,7 +81,7 @@ bin/hugegraph graph-mode-set -m RESTORING
 ```bash
 bin/hugegraph restore -t all -d data
 ```
-该命令将data目录下的全部元数据和图数据重新导入到 `http://127.0.0.1` 的 hugegraph 图中。
+该命令将data目录下的全部元数据和图数据重新导入到 http://127.0.0.1 的 hugegraph 图中。
 
 ##### 步骤3：恢复图模式
 
