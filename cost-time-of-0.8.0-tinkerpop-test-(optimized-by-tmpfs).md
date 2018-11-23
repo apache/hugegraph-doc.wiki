@@ -18,9 +18,9 @@
 
 ### Final travis test result
 
-| travis-ci (v0.8.0) | memory | rocksdb(truncate) | cassandra | hbase | scylladb | mysql(truncate) |
+| travis-ci (v0.8.0) | memory | rocksdb | cassandra | hbase | scylladb | mysql |
 | ------------------ | :----: | :-----: | :-------: | :---: | :------: | :---: |
 | total cost / min   |   9    |   14    |    27     |  40   |    49    |  27   |
 
-
+> truncate: rocksdb, mysql
 
