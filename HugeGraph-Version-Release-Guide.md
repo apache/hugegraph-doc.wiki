@@ -25,6 +25,13 @@
 
 因为 server 新增功能或更改 API，会导致工具链组件需要进行适配升级，包括 loader、tools、studio/hubble 等依赖 的组件均需要更新使用最新的 client 并进行相应的适配。
 
+适配时，被依赖的组件需要先进行适配，各组件的依赖关系如下：
+* server 依赖 common
+* client 依赖 common，并且 client 逻辑依赖 server
+* loader、tools、studio 均依赖 client
+* hubble、computer 依赖 loader
+
+因此适配的先后关系大概是这样的：common -> server -> client -> loader / tools / studio -> hubble / computer
 
 
 > 可参考0.11版更改：
@@ -42,7 +49,6 @@
 发布 Jar 包到 Maven 中央仓库，目的是为了方便依赖该库的组件可以方便的引入 Jar 包。HugeGraph 中的 common、client 、server、loader 等可能需要被其它组件依赖的库，涉及发布 Jar 包。比如 common 包被发布到：
 
 https://mvnrepository.com/artifact/com.baidu.hugegraph/hugegraph-common
-
 
 
 目前 CI 从 travis 迁移到 github action 之后，可能自动化发布流程需要进行一些调整适配，具体见：
