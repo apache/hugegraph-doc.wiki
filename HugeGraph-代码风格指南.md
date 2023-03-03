@@ -1,9 +1,15 @@
+> Note: 加入 Apache(ASF) 后, 为了尽量降低用户提交代码的门槛以及减少不必要的风格检查 review, 注意**换行/对齐**时应尽量使用 IDE 推荐/自动
+> 的格式化, 减少以前大量的"**手动**"格式化, 因为这会给新用户带来很大的格式化困扰 (由于存在手动格式化与自动格式化产生冲突)
+>
+> 尤其要避免/减少无法**定义规则**的对齐, 我们的目标是尽可能让 `95%+` 的代码可以自动被格式化, 极少数需要思考/手动换行, 但不应该使用特殊规则
 
 ### 1.行长度
-建议80以内。
+
+建议单行 `≤100`, IDEA 强烈建议导入根下的 `hugegraph-style.xml` 配置文件进行格式化
+
 > Eclipse、Idea等IDE均可针对项目进行设置，下文所述的换行对齐规则一般IDE也可设置。
 
-**好处：**
+** 好处：**
 - 便于阅读
 - 命令行及Github可一行容纳下
 - 符合流行社区习惯
@@ -16,7 +22,7 @@
 #### 2.1 多条件if语句换行对齐
 
 
-这里为了美观忽略百度内部规范：多条件并列时，建议逻辑运算符写在行尾，下行条件与上行括号对齐。如：
+这里为了美观忽略内部规范：多条件并列时，建议逻辑运算符写在行尾，下行条件与上行括号对齐。如：
 
 
 ```java
@@ -84,7 +90,6 @@ Number n1 = (first instanceof Number) ?
 
 https://softwareengineering.stackexchange.com/questions/157407/best-practice-on-if-return
 https://blog.mozilla.org/nnethercote/2009/08/31/no-else-after-return-considered-harmful/
-http://newicafe.baidu.com/issue/HugeGraph-114/show?from=page
 
 ### 6.注释风格
 
@@ -92,7 +97,7 @@ http://newicafe.baidu.com/issue/HugeGraph-114/show?from=page
 
 - 一行注释用`//`，多行注释用`/**/`
 
-- 类的注释和方法的注释都使用java-doc的写法，即： 
+- 类变量/方法的注释都使用java-doc的写法，即： 
 ```java
     /**
      * xxx
@@ -116,7 +121,7 @@ E.checkState(prop.element() != null,
              "No owner for removing property '%s'", prop.key());
 ```
 
-> 事实上`com.baidu.hugegraph.util.E`直接调用`com.google.common.base.Preconditions`，错误检查需频繁使用，使用"E"代替"Preconditions"的原因是为了减少代码的长度。
+> 事实上`org.apache.hugegraph.util.E`直接调用`com.google.common.base.Preconditions`，错误检查需频繁使用，使用"E"代替"Preconditions"的原因是为了减少代码的长度。
 
 
 ### 8.异常处理
@@ -157,7 +162,7 @@ LOG.info("Opening backend store '{}' for graph '{}'",
          backend, this.name);
 ```
 
-> 事实上`com.baidu.hugegraph.util.Log`直接调用`org.slf4j.LoggerFactory`，日志需频繁使用，使用"Log"代替"LoggerFactory"的原因依然是为了减少代码的长度。
+> 事实上`org.apache.hugegraph.util.Log`直接调用`org.slf4j.LoggerFactory`，日志需频繁使用，使用"Log"代替"LoggerFactory"的原因依然是为了减少代码的长度。
 
 
 ### 10.字符串拼接
